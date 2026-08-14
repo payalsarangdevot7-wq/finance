@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSight | Institutional AI Terminal</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Phosphor Icons CDN -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- ApexCharts Library CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph ph-trend-up"></i>
+                <span>FinSight AI</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-target="dashboard-view">
+                    <i class="ph ph-chart-line-up"></i> Terminal
+                </a>
+                <a href="#" class="nav-link" data-target="upload-view">
+                    <i class="ph ph-database"></i> Data Ingestion
+                </a>
+                <a href="#" class="nav-link" data-target="settings-view">
+                    <i class="ph ph-gear"></i> System Config
+                </a>
+            </nav>
+
+            <div class="system-status">
+                <span class="dot"></span> FinBERT Engine Online
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- View 1: Main Terminal Dashboard -->
+            <section id="dashboard-view" class="view-section active">
+                <header class="top-bar">
+                    <div class="title-area">
+                        <h2>Market Sentiment Analytics</h2>
+                        <span class="subtitle">Real-time NLP Sentiment Mapping vs Stock Price</span>
+                    </div>
+                    <div class="ai-signal-box">
+                        AI Signal: <span id="ai-recommendation" class="signal-neutral">AWAITING DATA</span>
+                    </div>
+                </header>
+                
+                <div class="chart-container">
+                    <div id="financial-chart">
+                        <div class="placeholder-state">
+                            <i class="ph ph-chart-bar" style="font-size: 48px; color: var(--text-muted); margin-bottom: 12px;"></i>
+                            <p>No dataset loaded. Navigate to <strong>Data Ingestion</strong> to upload market data.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 2: Data Upload (SPA Page) -->
+            <section id="upload-view" class="view-section">
+                <header class="top-bar">
+                    <div class="title-area">
+                        <h2>Data Ingestion Engine</h2>
+                        <span class="subtitle">Upload custom financial CSV for instant AI sentiment processing</span>
+                    </div>
+                </header>
+
+                <div class="upload-wrapper">
+                    <div class="upload-card">
+                        <i class="ph ph-file-csv upload-icon"></i>
+                        <h3>Upload Market Dataset</h3>
+                        <p>Select a CSV file containing <strong>Date</strong>, <strong>Price</strong>, and <strong>Headline</strong> columns.</p>
+                        
+                        <div class="file-drop-area" id="drop-zone">
+                            <i class="ph ph-cloud-arrow-up" style="font-size: 36px; color: var(--accent-blue);"></i>
+                            <p id="file-label">Click or drag & drop CSV file here</p>
+                            <input type="file" id="csv-upload" accept=".csv">
+                        </div>
+
+                        <button id="process-btn" class="btn-primary" disabled>
+                            <i class="ph ph-cpu"></i> Run FinBERT Analysis
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 3: System Settings -->
+            <section id="settings-view" class="view-section">
+                <header class="top-bar">
+                    <div class="title-area">
+                        <h2>System Configuration</h2>
+                        <span class="subtitle">AI model specifications and runtime parameters</span>
+                    </div>
+                </header>
+
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div>
+                            <h4>Active NLP Model</h4>
+                            <p>ProsusAI/finbert (BERT architecture fine-tuned on financial text)</p>
+                        </div>
+                        <span class="badge badge-success">Loaded</span>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <h4>API Host</h4>
+                            <p>Local FastAPI Server (http://127.0.0.1:8000)</p>
+                        </div>
+                        <span class="badge badge-active">Connected</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
